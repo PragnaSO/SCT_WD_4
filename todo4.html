@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Web App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e2f;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #292943;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input, button {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    input {
+      width: 100%;
+    }
+
+    #addBtn {
+      background: #4caf50;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #addBtn:hover {
+      background: #45a049;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: #3a3a57;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .completed span {
+      text-decoration: line-through;
+      color: #a5a5a5;
+    }
+
+    .actions button {
+      margin-left: 8px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 14px;
+      border: none;
+      transition: 0.2s;
+    }
+
+    .actions button:hover {
+      opacity: 0.8;
+    }
+
+    .complete {
+      background: #4caf50;
+      color: white;
+    }
+
+    .edit {
+      background: #2196f3;
+      color: white;
+    }
+
+    .delete {
+      background: #f44336;
+      color: white;
+    }
+
+    .date-time {
+      font-size: 12px;
+      color: #bbb;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>To-Do App</h1>
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="Enter task">
+      <input type="datetime-local" id="taskDate">
+      <button id="addBtn">Add Task</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskDate = document.getElementById("taskDate");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+
+    addBtn.addEventListener("click", addTask);
+
+    function addTask() {
+      const taskText = taskInput.value.trim();
+      const taskTime = taskDate.value;
+
+      if (!taskText) {
+        alert("Please enter a task!");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span>
+          ${taskText}
+          <div class="date-time">${taskTime ? "⏰ " + taskTime : ""}</div>
+        </span>
+        <div class="actions">
+          <button class="complete" title="Mark as Completed" onclick="completeTask(this)">✔</button>
+          <button class="edit" title="Edit Task" onclick="editTask(this)">✏</button>
+          <button class="delete" title="Delete Task" onclick="deleteTask(this)">🗑</button>
+        </div>
+      `;
+
+      taskList.appendChild(li);
+      taskInput.value = "";
+      taskDate.value = "";
+    }
+
+    function completeTask(button) {
+      const li = button.parentElement.parentElement;
+      li.classList.toggle("completed");
+    }
+
+    function editTask(button) {
+      const li = button.parentElement.parentElement;
+      const span = li.querySelector("span");
+      const taskText = span.childNodes[0].textContent.trim();
+      const dateText = li.querySelector(".date-time").textContent.replace("⏰ ", "");
+
+      taskInput.value = taskText;
+      taskDate.value = dateText;
+
+      li.remove();
+    }
+
+    function deleteTask(button) {
+      const li = button.parentElement.parentElement;
+      li.remove();
+    }
+  </script>
+</body>
+</html>
